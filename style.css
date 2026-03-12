@@ -1,19 +1,58 @@
+:root {
+    --bg-color: #f0f0f0;
+    --container-bg: #ffffff;
+    --text-color: #333333;
+    --lotto-bg: #f8f9fa;
+    --lotto-border: #dee2e6;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --container-bg: #2d2d2d;
+    --text-color: #f0f0f0;
+    --lotto-bg: #3d3d3d;
+    --lotto-border: #444444;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
 body {
     font-family: sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #f0f0f0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
+    position: relative;
     text-align: center;
-    background-color: white;
-    padding: 2rem;
+    background-color: var(--container-bg);
+    padding: 2.5rem 2rem;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
 }
 
 #lotto-btn {
@@ -25,6 +64,11 @@ body {
     background-color: #4CAF50;
     color: white;
     margin-bottom: 1rem;
+    transition: background-color 0.2s;
+}
+
+#lotto-btn:hover {
+    background-color: #45a049;
 }
 
 .lotto-numbers {
@@ -32,6 +76,7 @@ body {
     justify-content: center;
     gap: 0.5rem;
     margin-top: 1rem;
+    flex-wrap: wrap;
 }
 
 .lotto-number {
@@ -41,8 +86,10 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--lotto-bg);
+    border: 1px solid var(--lotto-border);
     font-size: 1.2rem;
     font-weight: bold;
+    color: var(--text-color);
+    transition: background-color 0.3s, border-color 0.3s;
 }
