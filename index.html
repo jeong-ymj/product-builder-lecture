@@ -13,6 +13,25 @@
         <h1>로또 번호 추천</h1>
         <button id="lotto-btn">번호 받기</button>
         <div id="lotto-numbers" class="lotto-numbers"></div>
+        <hr class="separator">
+        <div class="contact-section">
+            <h3>제휴 문의</h3>
+            <form action="https://formspree.io/f/mpqydgow" method="POST" class="contact-form">
+                <div class="form-group">
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name" required placeholder="홍길동">
+                </div>
+                <div class="form-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="_replyto" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">문의 내용</label>
+                    <textarea id="message" name="message" required placeholder="문의하실 내용을 입력해주세요."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">보내기</button>
+            </form>
+        </div>
     </div>
     <script src="main.js"></script>
 </body>
